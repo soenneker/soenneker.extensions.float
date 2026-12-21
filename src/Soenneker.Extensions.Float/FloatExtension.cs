@@ -14,6 +14,11 @@ public static class FloatExtension
     [Pure]
     public static decimal ToCurrency(this float value)
     {
+        // Single-to-decimal conversion keeps seven significant digits.
+        int whole = unchecked((int)value);
+        if (value == whole && whole is >= -9_999_999 and <= 9_999_999)
+            return whole;
+
         return Convert.ToDecimal(value).ToCurrency();
     }
 }
